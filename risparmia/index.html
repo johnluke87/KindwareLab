@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto puoi risparmiare? Stima in 2 minuti · Kindware Lab</title>
+<link rel="canonical" href="https://kindwarelab.it/risparmia/">
+<meta name="description" content="Rispondi a poche domande (2 minuti, niente account, niente dati inviati) e scopri una stima prudente di quanto puoi risparmiare ogni anno su bollette, affitto, auto, spesa, abbonamenti e bonus, con le app gratuite giuste per te.">
+<meta property="og:title" content="Quanto puoi risparmiare? · Kindware Lab">
+<meta property="og:description" content="Stima prudente in 2 minuti, con le regole spiegate. Poi le app gratuite per ottenerla davvero.">
+<meta property="og:image" content="https://kindwarelab.it/logo.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c2e7a">
+<link rel="icon" href="../icona.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Quanto puoi risparmiare?","url":"https://kindwarelab.it/risparmia/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Kindware Lab","url":"https://kindwarelab.it/"}}</script>
+<style>
+@font-face{font-family:"Bricolage";src:url(../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(../fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(../fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#1c2e7a;--deep:#101a52;--gold:#ffb347;--paper:#f3f1ff;--ok:#1e5b3a;--display:"Bricolage",ui-sans-serif,system-ui,sans-serif;--text:"Atkinson",ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--text)}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:8px}
+.bar a{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none}
+.bar span{font-size:15px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(38px,7vw,68px);margin:10px 0 14px}
+h2{font-size:28px;margin:0 0 12px}
+.lead{font-size:20px;max-width:640px}
+fieldset{border:0;margin:0 0 22px;padding:20px;background:#fff;border-radius:16px;box-shadow:0 2px 0 #1c2e7a14}
+legend{font-family:var(--display);font-weight:800;font-size:22px;padding:0;margin-bottom:10px;float:left;width:100%}
+fieldset>*:not(legend){clear:both}
+.opz{display:flex;flex-wrap:wrap;gap:8px}
+.opz label{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:2px solid #1c2e7a33;border-radius:999px;cursor:pointer;background:#fff;font-weight:700;min-height:44px}
+.opz input{accent-color:var(--ink);width:18px;height:18px}
+.opz label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opz label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.campo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.campo label{font-weight:700}
+.campo input[type=number],.campo input[type=text],.campo select{font:inherit;padding:9px 12px;border:2px solid #1c2e7a55;border-radius:10px;min-height:44px;width:170px;background:#fff;color:var(--ink)}
+.campo input[type=text]{width:240px}
+.aiuto{font-size:15px;color:#3a4a8f;margin:6px 0 0}
+[hidden]{display:none!important}
+.btn{display:inline-block;font:700 19px var(--text);background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;min-height:48px}
+.btn:hover{background:var(--deep)}
+.btn.chiaro{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.ris{background:var(--deep);color:#fff;border-radius:22px;padding:28px 24px;margin:12px 0 26px}
+.ris :focus-visible{outline-color:#fff}
+.ris a{color:#fff}
+.tot{font-family:var(--display);font-weight:800;font-size:clamp(44px,9vw,84px);line-height:1;color:var(--gold);margin:8px 0}
+.tot small{font-size:.35em;color:#fff;font-weight:600;display:block;margin-top:8px;letter-spacing:0}
+.voci{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.voci li{background:#ffffff14;border-radius:14px;padding:14px 16px}
+.voci h3{font-size:21px;margin:0 0 4px;line-height:1.15}
+.voci .eur{font-weight:700;color:var(--gold)}
+.voci p{margin:4px 0;font-size:16px}
+.voci .regola{font-size:14px;opacity:.85}
+.voci .vai{display:inline-block;margin-top:6px;font-weight:700;background:var(--gold);color:var(--deep);padding:7px 16px;border-radius:999px;text-decoration:none}
+.voci .vai:hover{background:#ffc874}
+.altre{margin-top:18px}
+.nota{font-size:15px;background:#fff;border-radius:14px;padding:14px 18px;margin:0 0 30px}
+footer{background:var(--ink);color:#fff;padding:24px 0;font-size:15px;margin-top:30px}
+footer a{color:#fff}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><a href="/">Kindware Lab</a><span>App gratuite, senza pubblicità</span></div>
+  <main id="contenuto">
+    <h1>Quanto puoi risparmiare?</h1>
+    <p class="lead">Poche domande, due minuti. Ti diciamo una stima <strong>prudente</strong> di quanto puoi risparmiare ogni anno e quali app gratuite ti servono. Niente account, niente registrazione: le risposte restano sul tuo telefono e non vengono inviate a nessuno.</p>
+
+    <form id="q" novalidate>
+      <fieldset>
+        <legend>1. La casa dove vivi</legend>
+        <div class="opz" role="radiogroup">
+          <label><input type="radio" name="casa" value="affitto"> In affitto</label>
+          <label><input type="radio" name="casa" value="proprieta"> Di proprietà</label>
+          <label><input type="radio" name="casa" value="altro"> Altro (con i miei, ecc.)</label>
+        </div>
+        <div class="campo" id="c-affitto" hidden>
+          <label for="canone">Affitto al mese (€)</label><input id="canone" type="number" min="0" max="5000" inputmode="numeric">
+          <label for="ctipo">Contratto</label>
+          <select id="ctipo"><option value="libero">Libero (4+4)</option><option value="concordato">Concordato (3+2)</option><option value="nonso">Non lo so</option></select>
+        </div>
+        <div class="campo" id="c-bollette" hidden>
+          <label for="bollette">Luce e gas al mese, insieme (€)</label><input id="bollette" type="number" min="0" max="2000" inputmode="numeric">
+        </div>
+        <p class="aiuto" id="a-bollette" hidden>Se l'intestatario del contratto di luce e gas sei tu, anche in affitto.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. L'auto</legend>
+        <div class="opz" role="radiogroup">
+          <label><input type="radio" name="auto" value="si"> Ho un'auto o una moto</label>
+          <label><input type="radio" name="auto" value="no"> No</label>
+        </div>
+        <div class="campo" id="c-auto" hidden>
+          <label for="km">Chilometri all'anno</label><input id="km" type="number" min="0" max="80000" inputmode="numeric" placeholder="es. 12000">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Il lavoro</legend>
+        <div class="opz" role="radiogroup">
+          <label><input type="radio" name="lavoro" value="dip"> Lavoro dipendente</label>
+          <label><input type="radio" name="lavoro" value="altro"> Altro (autonomo, pensione, studio…)</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. I figli</legend>
+        <div class="campo" style="margin-top:0">
+          <label for="figli">Figli sotto i 18 anni</label><input id="figli" type="number" min="0" max="10" inputmode="numeric" value="0">
+        </div>
+        <div class="campo" id="c-figli" hidden>
+          <label for="auv">Ricevi già l'assegno unico?</label>
+          <select id="auv"><option value="no">No</option><option value="si">Sì</option><option value="nonso">Non lo so</option></select>
+          <label for="isee">Il tuo ISEE</label>
+          <select id="isee"><option value="nonso">Non lo so</option><option value="basso">Sotto 17.500 €</option><option value="medio">Tra 17.500 e 40.000 €</option><option value="alto">Sopra 40.000 €</option></select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Spesa e abbonamenti</legend>
+        <div class="campo" style="margin-top:0">
+          <label for="spesa">Spesa alimentare al mese (€)</label><input id="spesa" type="number" min="0" max="3000" inputmode="numeric">
+        </div>
+        <div class="campo">
+          <label for="abbo">Abbonamenti (streaming, palestra, app…) al mese (€)</label><input id="abbo" type="number" min="0" max="1000" inputmode="numeric">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Il tuo Comune</legend>
+        <div class="campo" style="margin-top:0">
+          <label for="comune">Come si chiama?</label><input id="comune" type="text" autocomplete="address-level2" placeholder="es. Treviso">
+        </div>
+        <p class="aiuto">Serve solo per portarti alla scheda giusta di Comunipedia. Resta sul tuo dispositivo.</p>
+      </fieldset>
+
+      <p><button class="btn" type="submit">Calcola la mia stima</button></p>
+    </form>
+
+    <section id="out" class="ris" tabindex="-1" aria-live="polite" hidden></section>
+
+    <section class="nota" aria-labelledby="t-regole">
+      <h2 id="t-regole" style="font-size:22px">Come facciamo i conti</h2>
+      <ul>
+        <li><strong>Luce e gas:</strong> cambiando offerta si risparmia di solito tra il 3% e il 10% della spesa annua. Prendiamo questa forbice, non di più.</li>
+        <li><strong>Carburante:</strong> consumo medio 6 litri ogni 100 km; scegliendo il distributore giusto si risparmiano tra 2 e 5 centesimi al litro.</li>
+        <li><strong>Spesa:</strong> tra il 3% e l'8% con offerte, scontrini e liste fatte bene.</li>
+        <li><strong>Abbonamenti:</strong> tra il 5% e il 15% disdicendo quelli che non usi.</li>
+        <li><strong>Assegno unico:</strong> conta solo se non lo ricevi ancora e solo per i figli sotto i 18 anni; gli importi dipendono dall'ISEE (da circa 55 € a circa 200 € al mese per figlio). Se non conosci l'ISEE mostriamo tutta la forbice.</li>
+        <li><strong>Affitto:</strong> la detrazione per gli inquilini (art. 16 del TUIR) c'è solo con redditi bassi (fino a circa 31.000 €): contiamo la parte certa solo se ce l'hai detto; il resto lo trovi in TrovaBonus.</li>
+        <li><strong>Busta paga, TARI, bonus:</strong> non li trasformiamo in cifre perché dipendono dai tuoi dati: ti indichiamo lo strumento che li calcola davvero.</li>
+      </ul>
+      <p>Sono stime di ordine di grandezza, non promesse. Il vero risparmio lo calcolano le singole app sui tuoi dati.</p>
+    </section>
+  </main>
+</div>
+<footer><div class="wrap"><a href="/">Kindware Lab</a> · <a href="/mappa-del-sito/">Mappa del sito</a> · <a href="https://ko-fi.com/KindwareLab" target="_blank" rel="noopener">Offrici un caffè <span class="vh">(si apre in una nuova scheda)</span></a><br>Questa pagina non usa cookie e non invia le tue risposte: i conti si fanno nel tuo browser.</div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id) }
+  var F = $('q')
+  function val(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0 }
+  function radio(n) { var r = F.querySelector('input[name=' + n + ']:checked'); return r ? r.value : '' }
+  function eur(n) { return Math.round(n / 10) * 10 }
+  function fmt(n) { return n.toLocaleString('it-IT') + ' €' }
+  function range(lo, hi) { lo = eur(lo); hi = eur(hi); return lo === hi ? 'circa ' + fmt(hi) + ' l’anno' : 'da ' + fmt(lo) + ' a ' + fmt(hi) + ' l’anno' }
+
+  function mostra() {
+    var casa = radio('casa'), auto = radio('auto')
+    $('c-affitto').hidden = casa !== 'affitto'
+    var bol = casa === 'affitto' || casa === 'proprieta'
+    $('c-bollette').hidden = !bol; $('a-bollette').hidden = !bol
+    $('c-auto').hidden = auto !== 'si'
+    $('c-figli').hidden = !(val('figli') >= 1)
+  }
+  F.addEventListener('change', mostra); F.addEventListener('input', mostra); mostra()
+
+  F.addEventListener('submit', function (e) {
+    e.preventDefault()
+    var voci = [], lo = 0, hi = 0, altre = []
+    var casa = radio('casa'), auto = radio('auto'), lavoro = radio('lavoro')
+    var figli = Math.floor(val('figli')), comune = $('comune').value.trim()
+
+    var bollette = val('bollette') * 12
+    if ((casa === 'affitto' || casa === 'proprieta') && bollette > 0) {
+      var a = bollette * 0.03, b = bollette * 0.10
+      lo += a; hi += b
+      voci.push({ t: 'Bollette Chiare', e: range(a, b), d: 'Carichi la bolletta e la confronti con tutte le offerte di luce e gas ufficiali (ARERA). Puoi anche segnare la scadenza dell’offerta in Scadenze Italia.', r: 'Regola: 3%–10% di ' + fmt(Math.round(bollette)) + ' di spesa annua.', u: '/bollette-chiare/', c: 'Confronta la tua bolletta' })
+    } else if (casa === 'affitto' || casa === 'proprieta') {
+      altre.push({ t: 'Bollette Chiare', d: 'Se ci dici quanto spendi in luce e gas, ti facciamo la stima.', u: '/bollette-chiare/' })
+    }
+
+    if (casa === 'affitto') {
+      voci.push({ t: 'Affitto giusto', e: null, d: 'Contratto a canone concordato: spesso costa meno e per il padrone di casa c’è la cedolare al 10%. Su Comunipedia vedi se il tuo Comune lo prevede e a quanto.', r: 'Non lo trasformiamo in cifra: dipende dal Comune e dalla zona.', u: 'https://comunipedia.it/affitto/', c: 'Apri Affitto giusto' })
+      var canone = val('canone') * 12
+      if (canone > 0) altre.push({ t: 'Detrazione per inquilini', d: 'Con redditi fino a circa 31.000 € puoi detrarre 150–495 € l’anno (fino a 991 € per i giovani con meno di 15.500 €): TrovaBonus ti dice se rientri.', u: '/trovabonus/' })
+    }
+    if (casa === 'proprieta' || casa === 'affitto') {
+      voci.push({ t: 'TARI giusta', e: null, d: 'Controlla se la tassa rifiuti che paghi è in linea con i Comuni simili al tuo e come si calcola.', r: 'Non lo trasformiamo in cifra: dipende dalla tua bolletta.', u: 'https://comunipedia.it/tari/', c: 'Apri TARI giusta' })
+    }
+
+    if (auto === 'si') {
+      var km = val('km')
+      if (km > 0) {
+        var litri = km * 0.06, a2 = litri * 0.02, b2 = litri * 0.05
+        lo += a2; hi += b2
+        voci.push({ t: 'Costo del viaggio', e: range(a2, b2), d: 'Ti mostra i distributori più convenienti lungo il percorso e quanto costa davvero il viaggio, con pedaggi.', r: 'Regola: ' + Math.round(litri) + ' litri l’anno × 2–5 centesimi.', u: '/costo-viaggio/', c: 'Calcola un viaggio' })
+      }
+      voci.push({ t: 'SpeseAuto', e: null, d: 'Rifornimenti, manutenzione e scadenze: vedi quanto ti costa davvero l’auto ogni anno e quando conviene cambiarla.', r: 'Nessuna cifra: dipende dai tuoi dati.', u: 'https://speseauto.it/', c: 'Apri SpeseAuto' })
+      voci.push({ t: 'Scadenze Italia', e: null, d: 'Bollo, revisione e assicurazione: un promemoria prima della scadenza ti evita multe e rinnovi al prezzo peggiore.', r: 'Nessuna cifra: evita costi, non li stima.', u: '/scadenze-italia/', c: 'Segna le scadenze' })
+    }
+
+    if (figli >= 1) {
+      var auv = $('auv').value, isee = $('isee').value
+      if (auv === 'si') {
+        altre.push({ t: 'Altri bonus per le famiglie', d: 'Hai già l’assegno unico: TrovaBonus controlla nido, scuola e altre misure.', u: '/trovabonus/' })
+      } else {
+        var per = { basso: [1800, 2400], medio: [700, 1800], alto: [650, 700], nonso: [650, 2400] }[isee]
+        var a3 = per[0] * figli, b3 = per[1] * figli
+        lo += a3 * 0.5; hi += b3 * 0.5 // contiamo solo metà: potrebbe non spettarti o averlo già senza saperlo
+        voci.push({ t: 'TrovaBonus: assegno unico', e: range(a3 * 0.5, b3 * 0.5), d: 'Se non lo ricevi ancora, l’assegno unico è il bonus più importante. TrovaBonus ti dice cosa ti spetta, con il link ufficiale.', r: 'Regola: importo annuo per figlio secondo l’ISEE, contato solo per metà per prudenza.', u: '/trovabonus/', c: 'Scopri i tuoi bonus' })
+      }
+    } else {
+      altre.push({ t: 'TrovaBonus', d: 'Oltre 60 bonus e agevolazioni 2026: casa, auto, famiglia, lavoro. Rispondi e vedi quali ti spettano.', u: '/trovabonus/' })
+    }
+
+    if (lavoro === 'dip') {
+      voci.push({ t: 'Busta paga giusta', e: null, d: 'Controlli che nella tua busta paga siano applicate detrazioni, bonus e trattamento integrativo giusti, senza dare i tuoi dati a nessuno.', r: 'Non lo trasformiamo in cifra: dipende dalla tua busta paga.', u: '/busta-paga/', c: 'Controlla la busta paga' })
+    }
+
+    var spesa = val('spesa') * 12
+    if (spesa > 0) {
+      var a4 = spesa * 0.03, b4 = spesa * 0.08
+      lo += a4; hi += b4
+      voci.push({ t: 'SpesaFox', e: range(a4, b4), d: 'Lista della spesa con prezzi, offerte dei volantini, scontrini letti da soli e previsioni su cosa ti serve.', r: 'Regola: 3%–8% di ' + fmt(Math.round(spesa)) + ' di spesa annua.', u: 'https://spesafox.it/', c: 'Apri SpesaFox' })
+    }
+
+    var abbo = val('abbo') * 12
+    if (abbo > 0) {
+      var a5 = abbo * 0.05, b5 = abbo * 0.15
+      lo += a5; hi += b5
+      voci.push({ t: 'Abbonamenti fantasma', e: range(a5, b5), d: 'Trovi gli abbonamenti che non usi più e ti ricordi di disdirli prima del rinnovo.', r: 'Regola: 5%–15% di ' + fmt(Math.round(abbo)) + ' di spesa annua.', u: '/abbonamenti-fantasma/', c: 'Trova gli abbonamenti' })
+    }
+
+    if (comune) {
+      altre.push({ t: 'Il tuo Comune: ' + comune, d: 'Scheda su Comunipedia: abitanti, servizi, spese, progetti.', u: 'https://comunipedia.it/cerca?q=' + encodeURIComponent(comune) })
+    }
+    altre.push({ t: 'Aperto Adesso', d: 'Farmacie di turno, guardia medica, Poste: cosa è aperto adesso vicino a te.', u: '/aperto-adesso/' })
+    altre.push({ t: 'FeNeChe', d: 'Che cosa fare oggi qui intorno, anche gratis.', u: '/feneche/' })
+
+    var out = $('out')
+    var h = '<h2 style="color:#fff">La tua stima</h2>'
+    if (hi > 0) h += '<div class="tot">' + fmt(eur(lo)) + ' – ' + fmt(eur(hi)) + '<small>possibili da risparmiare in un anno, contando solo le voci con cifra qui sotto</small></div>'
+    else h += '<p>Con i dati che hai inserito non possiamo dare una cifra, ma ci sono app che ti servono. Inserisci qualche spesa in più per una stima.</p>'
+    h += '<p style="font-size:15px;opacity:.9">Stima prudente di ordine di grandezza, non una promessa. Ogni app calcola poi sui tuoi dati veri.</p><ul class="voci">'
+    voci.forEach(function (v) {
+      h += '<li><h3>' + v.t + (v.e ? ' <span class="eur">· ' + v.e + '</span>' : '') + '</h3><p>' + v.d + '</p><p class="regola">' + v.r + '</p><a class="vai" href="' + v.u + '">' + v.c + '</a></li>'
+    })
+    h += '</ul>'
+    if (altre.length) {
+      h += '<div class="altre"><h3 style="font-size:20px;margin-bottom:8px">Altre app che possono servirti</h3><ul class="voci">'
+      altre.forEach(function (v) { h += '<li><h3 style="font-size:18px"><a href="' + v.u + '">' + v.t + '</a></h3><p>' + v.d + '</p></li>' })
+      h += '</ul></div>'
+    }
+    out.innerHTML = h
+    out.hidden = false
+    out.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    out.focus({ preventScroll: true })
+  })
+})()
+</script>
+</body>
+</html>

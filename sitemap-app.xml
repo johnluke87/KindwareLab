@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Le app di Kindware Lab sotto kindwarelab.it (a mano: sitemap.xml e mappa-del-sito sono generati da _lancio-social/seo/genera.mjs). Le app con sitemap propria la servono dal loro indirizzo. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kindwarelab.it/risparmia/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kindwarelab.it/trovabonus/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/bollette-chiare/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/scadenze-italia/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/abbonamenti-fantasma/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/busta-paga/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/costo-viaggio/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/aperto-adesso/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/feneche/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/english-sprint/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/assistente-negozi/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/milionario/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/costiera-turbo/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kindwarelab.it/volo-dolomiti/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>

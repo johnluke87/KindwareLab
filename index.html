@@ -196,6 +196,16 @@ html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto}
 .lenis.lenis-stopped{overflow:clip}
 .lenis.lenis-smooth iframe{pointer-events:none}
+
+/* porta unica */
+.porta{background:#fff;padding:64px 0}
+.porta h2{font-size:clamp(34px,5vw,60px);margin-bottom:14px}
+.porta p{max-width:660px}
+.porta-t{font-size:26px;margin:34px 0 14px}
+.porta-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.porta-l a{display:block;text-decoration:none;background:var(--paper);border-radius:14px;padding:14px 16px;line-height:1.35;min-height:76px}
+.porta-l a:hover{background:#e6e1ff}
+.porta-l b{display:block;font-family:var(--display);font-size:19px}
 </style>
 </head>
 <body>
@@ -207,6 +217,7 @@ html.lenis{scroll-behavior:auto}
     </a>
     <nav aria-label="Sezioni">
       <ul>
+        <li><a href="risparmia/">Quanto risparmi?</a></li>
         <li><a href="#app">Le app</a></li>
         <li><a href="#guide">Guide</a></li>
         <li><a href="#noi">Chi siamo</a></li>
@@ -234,6 +245,32 @@ html.lenis{scroll-behavior:auto}
     </div>
   </section>
 </div>
+
+<section class="porta" id="risparmia" aria-labelledby="t-ris">
+  <div class="wrap">
+    <h2 id="t-ris">Quanto puoi risparmiare?</h2>
+    <p>Rispondi a poche domande, in due minuti: ti diamo una stima prudente di quanto puoi risparmiare in un anno su bollette, auto, spesa, abbonamenti e bonus, e le app gratuite giuste per te. Niente account, niente dati inviati.</p>
+    <p><a class="cta" href="risparmia/">Fai la stima in 2 minuti</a></p>
+    <h3 class="porta-t">Tutte le app, gratis</h3>
+    <ul class="porta-l">
+      <li><a href="trovabonus/"><b>TrovaBonus</b> Quali bonus ti spettano</a></li>
+      <li><a href="bollette-chiare/"><b>Bollette Chiare</b> Luce e gas: confronta le offerte</a></li>
+      <li><a href="scadenze-italia/"><b>Scadenze Italia</b> Patente, bollo, revisione: ti avvisa prima</a></li>
+      <li><a href="abbonamenti-fantasma/"><b>Abbonamenti fantasma</b> Trova quelli che non usi</a></li>
+      <li><a href="busta-paga/"><b>Busta paga giusta</b> Controlla detrazioni e bonus</a></li>
+      <li><a href="costo-viaggio/"><b>Costo del viaggio</b> Carburante e pedaggi</a></li>
+      <li><a href="aperto-adesso/"><b>Aperto Adesso</b> Farmacie, guardia medica, Poste</a></li>
+      <li><a href="feneche/"><b>FeNeChe</b> Che si fa oggi qui intorno</a></li>
+      <li><a href="english-sprint/"><b>English Sprint</b> Inglese per il lavoro</a></li>
+      <li><a href="https://comunipedia.it/affitto/"><b>Affitto giusto</b> Canone concordato, su Comunipedia</a></li>
+      <li><a href="https://comunipedia.it/tari/"><b>TARI giusta</b> La tassa rifiuti del tuo Comune</a></li>
+      <li><a href="assistente-negozi/"><b>Assistente Negozi</b> Bot Telegram per negozi e artigiani</a></li>
+      <li><a href="milionario/"><b>Chi vuol essere milionario</b> Il quiz con gli aiuti</a></li>
+      <li><a href="costiera-turbo/"><b>Costiera Turbo</b> Corse 3D su strade italiane</a></li>
+      <li><a href="volo-dolomiti/"><b>Volo Dolomiti</b> Volo 3D sulle Dolomiti</a></li>
+    </ul>
+  </div>
+</section>
 
 <div id="app">
   <section class="scena fox-s" id="spesafox" aria-labelledby="t-fox">
@@ -444,7 +481,11 @@ html.lenis{scroll-behavior:auto}
       <li><a href="https://gippix.it/">Gippix</a></li>
       <li><a href="https://gippix.it/app/">Gippix per Android</a></li>
       <li><a href="https://comunipedia.it/">Comunipedia</a></li>
-      <li><a href="https://www.gianlucadario.com/apps/english-sprint/">English Sprint</a></li>
+      <li><a href="risparmia/">Quanto puoi risparmiare?</a></li>
+      <li><a href="english-sprint/">English Sprint</a></li>
+      <li><a href="trovabonus/">TrovaBonus</a></li>
+      <li><a href="bollette-chiare/">Bollette Chiare</a></li>
+      <li><a href="scadenze-italia/">Scadenze Italia</a></li>
       <li><a href="https://kerf3d.it/">Kerf, il falegname digitale</a></li>
       <li><a href="guide/">Tutte le guide</a></li>
       <li><a href="https://www.instagram.com/kindwarelab/" target="_blank" rel="noopener">Instagram <span class="vh">(si apre in una nuova scheda)</span></a></li>
