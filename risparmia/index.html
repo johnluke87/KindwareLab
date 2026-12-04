@@ -157,7 +157,7 @@ footer a{color:#fff}
         <li><strong>Abbonamenti:</strong> tra il 5% e il 15% disdicendo quelli che non usi.</li>
         <li><strong>Assegno unico:</strong> conta solo se non lo ricevi ancora e solo per i figli sotto i 18 anni; gli importi dipendono dall'ISEE (da circa 55 € a circa 200 € al mese per figlio). Se non conosci l'ISEE mostriamo tutta la forbice.</li>
         <li><strong>Affitto:</strong> la detrazione per gli inquilini (art. 16 del TUIR) c'è solo con redditi bassi (fino a circa 31.000 €): contiamo la parte certa solo se ce l'hai detto; il resto lo trovi in TrovaBonus.</li>
-        <li><strong>Busta paga, TARI, bonus:</strong> non li trasformiamo in cifre perché dipendono dai tuoi dati: ti indichiamo lo strumento che li calcola davvero.</li>
+        <li><strong>Busta paga, TARI, affitto giusto:</strong> non li trasformiamo in cifre perché dipendono dai tuoi dati: ti indichiamo lo strumento che li calcola davvero.</li>
       </ul>
       <p>Sono stime di ordine di grandezza, non promesse. Il vero risparmio lo calcolano le singole app sui tuoi dati.</p>
     </section>
@@ -234,7 +234,7 @@ footer a{color:#fff}
     }
 
     if (lavoro === 'dip') {
-      voci.push({ t: 'Busta paga giusta', e: null, d: 'Controlli che nella tua busta paga siano applicate detrazioni, bonus e trattamento integrativo giusti, senza dare i tuoi dati a nessuno.', r: 'Non lo trasformiamo in cifra: dipende dalla tua busta paga.', u: '/busta-paga/', c: 'Controlla la busta paga' })
+      voci.push({ t: 'Busta paga giusta', e: null, d: 'Confronti la tua paga con i minimi del contratto (CCNL 2026), le ferie arretrate, le ore e le mensilità: il file non lascia il tuo telefono.', r: 'Non lo trasformiamo in cifra: se manca qualcosa dipende dal tuo contratto.', u: '/busta-paga/', c: 'Controlla la busta paga' })
     }
 
     var spesa = val('spesa') * 12
@@ -248,7 +248,7 @@ footer a{color:#fff}
     if (abbo > 0) {
       var a5 = abbo * 0.05, b5 = abbo * 0.15
       lo += a5; hi += b5
-      voci.push({ t: 'Abbonamenti fantasma', e: range(a5, b5), d: 'Trovi gli abbonamenti che non usi più e ti ricordi di disdirli prima del rinnovo.', r: 'Regola: 5%–15% di ' + fmt(Math.round(abbo)) + ' di spesa annua.', u: '/abbonamenti-fantasma/', c: 'Trova gli abbonamenti' })
+      voci.push({ t: 'Abbonamenti fantasma', e: range(a5, b5), d: 'Carichi l’estratto conto e trovi i pagamenti che si ripetono, i rincari e come disdire.', r: 'Regola: 5%–15% di ' + fmt(Math.round(abbo)) + ' di spesa annua.', u: '/abbonamenti-fantasma/', c: 'Trova gli abbonamenti' })
     }
 
     if (comune) {

@@ -1,7 +1,6 @@
 # Motori di ricerca e assistenti AI sono i benvenuti
 User-agent: *
 Allow: /
-Disallow: /assistente-negozi/admin.php
 
 Sitemap: https://kindwarelab.it/sitemap.xml
 Sitemap: https://kindwarelab.it/sitemap-app.xml

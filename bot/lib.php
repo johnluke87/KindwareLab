@@ -92,6 +92,21 @@ function kw_bot_gestisci(array $up): void {
     $testo = trim((string) ($m['text'] ?? ''));
     $rispondi = fn(string $t) => kw_bot_api('sendMessage', ['chat_id' => $chat, 'text' => $t, 'disable_web_page_preview' => true]);
 
+    // Scadenze Italia: il suo «Collega Telegram» crea un codice da 48 caratteri nella sua tabella (stesso DB); qui lo riconosciamo.
+    if (preg_match('/^\/start(?:@\w+)?\s+([a-f0-9]{48})$/i', $testo, $mm)) {
+        $db = kw_bot_db();
+        try {
+            $q = $db->prepare('SELECT id, user_id FROM scad_email_tokens WHERE token_hash=? AND purpose="telegram" AND used_at IS NULL AND expires_at > NOW()');
+            $q->execute([hash('sha256', strtolower($mm[1]))]);
+            $r = $q->fetch();
+        } catch (Throwable $e) { $r = false; }
+        if (!$r) { $rispondi("Questo link non vale più. Apri Scadenze Italia → Impostazioni e premi di nuovo «Collega Telegram»."); return; }
+        $db->prepare('UPDATE scad_users SET telegram_chat_id=NULL WHERE telegram_chat_id=?')->execute([(string) $chat]);
+        $db->prepare('UPDATE scad_users SET telegram_chat_id=?, notify_telegram=1 WHERE id=?')->execute([(string) $chat, (int) $r['user_id']]);
+        $db->prepare('UPDATE scad_email_tokens SET used_at=NOW() WHERE id=?')->execute([(int) $r['id']]);
+        $rispondi("✅ Fatto! Da ora i promemoria di Scadenze Italia arrivano anche qui. Per smettere scrivi /stop.");
+        return;
+    }
     if (preg_match('/^\/start(?:@\w+)?\s+([a-f0-9]{8,24})$/i', $testo, $mm)) {
         $db = kw_bot_db();
         $q = $db->prepare("SELECT app, utente FROM kw_bot_codici WHERE codice=? AND scade >= NOW()");
@@ -105,6 +120,7 @@ function kw_bot_gestisci(array $up): void {
     }
     if (preg_match('/^\/stop/i', $testo)) {
         kw_bot_db()->prepare("DELETE FROM kw_bot_chat WHERE chat_id=?")->execute([$chat]);
+        try { kw_bot_db()->prepare('UPDATE scad_users SET telegram_chat_id=NULL WHERE telegram_chat_id=?')->execute([(string) $chat]); } catch (Throwable $e) {}
         $rispondi('Va bene, non ti scrivo più. Puoi ricollegare le app quando vuoi.');
         return;
     }

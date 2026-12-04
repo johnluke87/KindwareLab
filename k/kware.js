@@ -22,7 +22,7 @@
   var VICINI = {
     'bollette-chiare': [['scadenze-italia', 'Segna in Scadenze Italia quando finisce la tua offerta: ti avvisiamo prima'], ['comunipedia-tari', 'TARI giusta: controlla anche la tassa rifiuti del tuo Comune']],
     'scadenze-italia': [['speseauto', 'Bollo, revisione e assicurazione dell’auto: con SpeseAuto vedi anche quanto costa tenerla'], ['bollette-chiare', 'La scadenza dell’offerta luce o gas: confrontala con Bollette Chiare']],
-    'trovabonus': [['busta-paga', 'Busta paga giusta: controlla le detrazioni e i bonus legati al lavoro'], ['scadenze-italia', 'Segna le scadenze dei bonus in Scadenze Italia']],
+    'trovabonus': [['busta-paga', 'Busta paga giusta: confronta la tua paga con i minimi del contratto'], ['scadenze-italia', 'Segna le scadenze dei bonus in Scadenze Italia']],
     'busta-paga': [['trovabonus', 'TrovaBonus: ISEE e bonus che dipendono da reddito e lavoro']],
     'aperto-adesso': [['comunipedia', 'La scheda del tuo Comune su Comunipedia: servizi, farmacie, ospedali'], ['feneche', 'FeNeChe: cosa fare oggi qui intorno']],
     'feneche': [['comunipedia', 'La scheda del tuo Comune su Comunipedia'], ['aperto-adesso', 'Aperto Adesso: farmacie e servizi aperti ora']],
