@@ -17,3 +17,69 @@
 #kware-foot .k-vicini p{margin:0 0 4px}
 #kware-foot .k-pie{opacity:.85;font-size:13px;margin:0}
 @media print{#kware-top,#kware-foot{display:none}}
+
+/* ===== Stile comune delle app Kindware Lab (v2) =====
+   Uguali per tutte: font, dimensioni, spaziature, forme. Cambiano solo i colori di ogni app. */
+@font-face{font-family:"KW Archivo";src:url(/k/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"KW Shoulders";src:url(/k/fonts/bigshoulders-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html[data-kw]{--kw-font:"KW Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--kw-head:"KW Shoulders","Arial Narrow",Impact,sans-serif;--kw-r:12px;--kw-rc:10px;--kw-max:1120px}
+html[data-kw] body{font-family:var(--kw-font)!important;font-size:1.0625rem;line-height:1.55}
+html[data-kw] h1,html[data-kw] h2,html[data-kw] h3{font-family:var(--kw-head)!important;font-weight:800;line-height:1.05;letter-spacing:.01em}
+html[data-kw] h1{font-size:clamp(2.1rem,5vw,3.3rem)}
+html[data-kw] h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+html[data-kw] h3{font-size:1.4rem}
+html[data-kw] :is(button,input,select,textarea){font-family:var(--kw-font)}
+html[data-kw] :is(input,select,textarea){border-radius:var(--kw-rc);font-size:1rem}
+html[data-kw] :is(.btn,button[type=submit]){border-radius:var(--kw-rc);font-weight:700}
+html[data-kw] :is(.card,.panel,.box){border-radius:var(--kw-r)}
+html[data-kw] :focus-visible{outline-width:3px;outline-offset:2px}
+
+/* radius e larghezze nelle variabili proprie di ogni app */
+html[data-kw=trovabonus]{--radius:12px;--max:1120px;--f-display:var(--kw-head);--f-body:var(--kw-font)}
+html[data-kw=scadenze-italia],html[data-kw=aperto-adesso]{--radius:12px;--font:var(--kw-font)}
+html[data-kw=bollette-chiare]{--r-sheet:12px;--r-ctl:10px;--font:var(--kw-font)}
+html[data-kw=english-sprint]{--radius:12px;--font:var(--kw-font);--font-display:var(--kw-head)}
+html[data-kw=feneche]{--r-sign:12px;--r-ui:10px;--page:1120px;--title:var(--kw-head);--display:var(--kw-font);--text:var(--kw-font)}
+html[data-kw=costo-viaggio]{--radius:12px}
+html[data-kw=busta-paga]{--t:var(--kw-head);--f:var(--kw-font)}
+html[data-kw=abbonamenti-fantasma]{--titoli:var(--kw-head);--testo-font:var(--kw-font)}
+html[data-kw=assistente-negozi]{--titoli:var(--kw-head);--corpo:var(--kw-font)}
+html[data-kw=costo-viaggio] :is(.card,section,fieldset){border-radius:12px}
+
+/* ===== Un colore per app ===== */
+/* TrovaBonus: blu (resta com'è) */
+html[data-kw=trovabonus]{--kw-bar:#10203f}
+/* Scadenze Italia: verde acqua */
+html[data-kw=scadenze-italia]{--kw-bar:#0b4f49;--bg:#f2f7f6;--surface-2:#e6f0ee;--text:#14201f;--muted:#55645f;--border:#d3e0dd;--accent:#0f766e;--accent-soft:#d7efeb}
+/* Aperto Adesso: verde */
+html[data-kw=aperto-adesso]{--kw-bar:#0f5a2b;--bg:#f3f7f1;--ink:#15201a;--muted:#566a5c;--line:#dbe6d8;--brand:#15803d;--brand-soft:#def2e0}
+/* FeNeChe: arancio */
+html[data-kw=feneche]{--sign:#c2410c;--sign-deep:#9a3412;--accent:#c2410c;--accent-deep:#9a3412;--accent-text:#9a3412;--focus:#c2410c;--bg:#fbf5f0;--surface-2:#fdf9f6;--ink:#2a1508;--muted:#6b5546;--line:#ecdcd0}
+/* Costo del viaggio: indaco */
+html[data-kw=costo-viaggio]{--kw-bar:#2e2784;--bg:#f3f3fb;--text:#1c1b33;--muted:#5f5f7a;--border:#dddcf0;--primary:#4338ca}
+/* English Sprint: rosa */
+html[data-kw=english-sprint]{--kw-bar:#8a0d2a;--paper:#fbf3f4;--paper-2:#f5e6e8;--ink:#2a1218;--ink-2:#5a3a42;--muted:#7a6269;--line:#ecd7da;--accent:#be123c;--accent-soft:#fde1e7}
+/* Bollette Chiare: ambra */
+html[data-kw=bollette-chiare]{--kw-bar:#3a1d06;--kw-hi:#ffe53b;--paper:#f6efe4;--sheet-2:#faf5ec;--ink:#3a1d06;--ink-2:#7a4f2a;--line:#e6d6bf;--line-strong:#3a1d06;--hl-ink:#3a1d06;--rail:#3a1d06;--rail-ink:#fbeedb;--rail-muted:#cfa97f}
+/* Busta paga giusta: viola */
+html[data-kw=busta-paga]{--kw-bar:#4c1d95;--carta:#f4f1f9;--carta2:#e9e4f3;--bianco:#fdfcff;--blu:#6d28d9;--linea:#cfc6e0;--ink:#17141f;--ink2:#433d55;--grigio:#6e6880}
+html[data-kw=busta-paga] :focus-visible{outline-color:#6d28d9}
+/* Abbonamenti fantasma: notte e menta (resta com'è) */
+html[data-kw=abbonamenti-fantasma]{--kw-bar:#1d1926;--kw-hi:#8ef5c8}
+/* Assistente Negozi: azzurro petrolio */
+html[data-kw=assistente-negozi]{--kw-bar:#0b4a5c;--carta:#f1f7f8;--carta-2:#e2eef0;--inchiostro:#0f2428;--testo:#1a2d31;--tenue:#4b6266;--bordo:#6f8a8f;--pomodoro:#0e7490;--pomodoro-scuro:#155e75;--pomodoro-chiaro:#d4eef4}
+
+@media (prefers-color-scheme:dark){
+html[data-kw=scadenze-italia]{--bg:#0f1a19;--surface:#162322;--surface-2:#1d2e2c;--text:#e6f0ee;--muted:#9fb5b0;--border:#2b3f3c;--accent:#5eead4;--accent-ink:#052e2a;--accent-soft:#16403b}
+html[data-kw=aperto-adesso]{--bg:#0f1711;--surface:#172119;--ink:#e6efe8;--muted:#9db3a2;--line:#2a3a2e;--brand:#4ade80;--brand-ink:#052e14;--brand-soft:#17331f}
+html[data-kw=feneche]{--sign:#c2410c;--sign-deep:#9a3412;--accent:#fb923c;--accent-deep:#ea7a2c;--accent-text:#fdba74;--bg:#1a0f08;--surface:#26160c;--surface-2:#2f1c10;--ink:#f6ebe2;--muted:#c5ab98;--line:#45291a;--focus:#fdba74}
+html[data-kw=costo-viaggio]{--bg:#12112a;--card:#1c1b3d;--text:#e6e6f7;--muted:#a3a3c6;--border:#33326a;--primary:#818cf8}
+html[data-kw=english-sprint]{--paper:#1a0d11;--paper-2:#24121a;--card:#2b1620;--ink:#f6e9ec;--ink-2:#dcc3c9;--muted:#b99aa2;--line:#46232d;--accent:#fb7185;--accent-ink:#2a0610;--accent-soft:#44202a}
+html[data-kw=bollette-chiare]{--paper:#1c1108;--sheet:#28190c;--sheet-2:#321f0f;--ink:#faeedd;--ink-2:#d3b48e;--line:#4a3019;--line-strong:#e7c9a0;--rail:#120a04;--rail-ink:#faeedd;--rail-muted:#b89268}
+}
+/* barra e piè di pagina prendono il colore dell'app */
+html[data-kw] :is(#kware-top,#kware-foot){background:var(--kw-bar,#1c2e7a);font-family:var(--kw-font)}
+html[data-kw] #kware-top .k-marca b,html[data-kw] #kware-foot h2{color:var(--kw-hi,#ffb347)}
+html[data-kw] #kware-top .k-ris{background:var(--kw-hi,#ffb347)}
+html[data-kw] #kware-foot h2{font-family:var(--kw-head);font-size:1.25rem;letter-spacing:.01em}
+html[data-kw] #kware-foot .k-vicini{border-radius:var(--kw-r)}

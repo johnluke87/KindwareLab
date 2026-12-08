@@ -6,3 +6,5 @@ Sitemap: https://kindwarelab.it/sitemap.xml
 Sitemap: https://kindwarelab.it/sitemap-app.xml
 Sitemap: https://kindwarelab.it/trovabonus/sitemap.xml
 Sitemap: https://kindwarelab.it/bollette-chiare/sitemap.xml
+Sitemap: https://kindwarelab.it/costo-viaggio/sitemap.xml
+Sitemap: https://kindwarelab.it/scadenze-italia/sitemap.xml

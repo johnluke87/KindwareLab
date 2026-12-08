@@ -3,6 +3,7 @@
   'use strict'
   var K = window.KWARE || {}
   var app = K.app || ''
+  try { if (app && !/^(costiera-turbo|volo-dolomiti|milionario)$/.test(app)) document.documentElement.setAttribute('data-kw', app) } catch (e) {}
   var APPS = [
     ['trovabonus', 'TrovaBonus', '/trovabonus/'],
     ['bollette-chiare', 'Bollette Chiare', '/bollette-chiare/'],
@@ -22,7 +23,7 @@
   var VICINI = {
     'bollette-chiare': [['scadenze-italia', 'Segna in Scadenze Italia quando finisce la tua offerta: ti avvisiamo prima'], ['comunipedia-tari', 'TARI giusta: controlla anche la tassa rifiuti del tuo Comune']],
     'scadenze-italia': [['speseauto', 'Bollo, revisione e assicurazione dell’auto: con SpeseAuto vedi anche quanto costa tenerla'], ['bollette-chiare', 'La scadenza dell’offerta luce o gas: confrontala con Bollette Chiare']],
-    'trovabonus': [['busta-paga', 'Busta paga giusta: confronta la tua paga con i minimi del contratto'], ['scadenze-italia', 'Segna le scadenze dei bonus in Scadenze Italia']],
+    'trovabonus': [['busta-paga', 'Busta paga giusta: confronta la tua paga con i minimi del contratto'], ['bp-contratti', 'I minimi di 11 contratti (CCNL) per vedere se la tua paga è giusta'], ['scadenze-italia', 'Segna le scadenze dei bonus in Scadenze Italia']],
     'busta-paga': [['trovabonus', 'TrovaBonus: ISEE e bonus che dipendono da reddito e lavoro']],
     'aperto-adesso': [['comunipedia', 'La scheda del tuo Comune su Comunipedia: servizi, farmacie, ospedali'], ['feneche', 'FeNeChe: cosa fare oggi qui intorno']],
     'feneche': [['comunipedia', 'La scheda del tuo Comune su Comunipedia'], ['aperto-adesso', 'Aperto Adesso: farmacie e servizi aperti ora']],
@@ -30,7 +31,7 @@
     'abbonamenti-fantasma': [['bollette-chiare', 'Bollette Chiare: anche luce e gas possono costare meno']],
     'english-sprint': [['busta-paga', 'Un lavoro migliore: controlla la tua busta paga']]
   }
-  var EXTRA = { 'comunipedia-tari': ['TARI giusta', 'https://comunipedia.it/tari/'] }
+  var EXTRA = { 'bp-contratti': ['Minimi dei contratti', '/busta-paga/contratti/'], 'bp-guida': ['Guide sulla busta paga', '/busta-paga/guida/'], 'comunipedia-tari': ['TARI giusta', 'https://comunipedia.it/tari/'] }
   function trova(id) {
     for (var i = 0; i < APPS.length; i++) if (APPS[i][0] === id) return APPS[i]
     return EXTRA[id] ? [id, EXTRA[id][0], EXTRA[id][1]] : null
@@ -42,12 +43,13 @@
   function monta() {
     if (document.getElementById('kware-foot')) return
     if (!SENZA_TOP[app] && document.body) {
-      var top = el('div')
+      var top = el('nav'); top.setAttribute('aria-label', 'Kindware Lab')
       top.id = 'kware-top'
       top.innerHTML = '<a class="k-marca" href="/">Kindware <b>Lab</b></a><a href="/#app">Tutte le app</a><a class="k-ris" href="/risparmia/">Quanto puoi risparmiare?</a>'
       document.body.insertBefore(top, document.body.firstChild)
     }
-    var f = el('footer')
+    if (/^(costiera-turbo|volo-dolomiti)$/.test(app)) return
+    var f = el('section'); f.setAttribute('aria-label', 'Kindware Lab')
     f.id = 'kware-foot'
     var vic = (VICINI[app] || []).map(function (v) {
       var t = trova(v[0]); return t ? '<p><a href="' + esc(t[2]) + '">' + esc(v[1]) + ' →</a></p>' : ''
@@ -56,8 +58,10 @@
     f.innerHTML = '<div class="k-in">' +
       (vic ? '<div class="k-vicini"><h2>Ti può servire anche</h2>' + vic + '</div>' : '') +
       '<h2>Le altre app di Kindware Lab</h2><ul>' + elenco + '<li><a href="/risparmia/"><b>Quanto puoi risparmiare?</b></a></li></ul>' +
-      '<p class="k-pie"><a href="/">Kindware Lab</a> · app gratuite, senza pubblicità · <a href="https://ko-fi.com/KindwareLab" target="_blank" rel="noopener">Offrici un caffè</a> · <a href="/mappa-del-sito/">Mappa del sito</a></p></div>'
+      '<p class="k-pie"><a href="/">Kindware Lab</a> · app gratuite, senza pubblicità · <a href="https://ko-fi.com/KindwareLab" target="_blank" rel="noopener">Offrici un caffè</a> · <a href="/mappa-del-sito/">Mappa del sito</a> · <a class="k-acc" href="/supporto/accessibilita.php?app=' + (app === 'feneche' ? 'radar' : app || 'kindwarelab') + '">Accessibilità</a></p></div>'
     document.body.appendChild(f)
+    var acc = f.querySelector('.k-acc')
+    if (acc) acc.addEventListener('click', function (e) { if (typeof window.gdLegal === 'function') { e.preventDefault(); window.gdLegal('accessibilita') } })
   }
 
   // I dati salvati nel browser sotto il vecchio indirizzo (www.gianlucadario.com) vengono copiati una volta sola qui.
