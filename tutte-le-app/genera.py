@@ -87,7 +87,7 @@ __CARTE__
   </ul>
 </main>
 <footer>
-  <div class="wrap"><nav aria-label="Link del sito"><a href="../">Home</a> · <a href="../guide/">Guide</a> · <a href="../mappa-del-sito/">Mappa del sito</a></nav>
+  <div class="wrap"><nav aria-label="Link del sito"><a href="../">Home</a> · <a href="../guide/">Guide</a> · <a href="../mappa-del-sito/">Mappa del sito</a> · <a href="/supporto/accessibilita.php?app=kindwarelab">Accessibilità</a></nav>
   <p>Kindware Lab. Questa pagina non usa cookie.</p></div>
 </footer>
 </body>
